@@ -1,3 +1,13 @@
 package com.example.demo.dto;
 
-// TODO étape 2 : record (title, content, isPublic) avec validation
+import com.example.demo.entity.Visibility;
+
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+
+public record ArticleRequest(
+        @NotBlank @Size(max = 200) String title,
+        @NotBlank String content,
+        @NotNull Visibility visibility) {
+}
