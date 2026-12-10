@@ -1,3 +1,10 @@
 package com.example.demo.dto;
 
-// TODO étape 3 : record (id, username, fullName) pour la recherche et la liste d'amis
+import com.example.demo.entity.User;
+
+public record UserSummary(Long id, String username, String fullName) {
+
+    public static UserSummary from(User u) {
+        return new UserSummary(u.getId(), u.getUsername(), u.getFullName());
+    }
+}
